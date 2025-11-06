@@ -1,4 +1,4 @@
-# Demo Package: AI-Powered File Management Agent
+# LangChain Agent
 
 A Python package that demonstrates how to build an AI agent using LangChain and Anthropic's Claude API to perform file operations (read, write, and list files) within a specified repository.
 

@@ -2,9 +2,9 @@
 
 Minimal agent starters for getting projects off the ground fast.
 
-## Agents supported
-- `claude-agent-sdk`: Async Claude Agent SDK example that streams results and returns JSON about the changes it made.
-- `langchain-agent`: LangChain + Claude setup with basic file management tools for repo edits.
+## Agents frameworks supported
+- `claude-agent-sdk`
+- `langchain-agent`
 
 ## Quickstart
 1. `cd` into either agent folder.

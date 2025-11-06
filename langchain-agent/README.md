@@ -1,95 +1,57 @@
 # LangChain Agent
 
-A Python package that demonstrates how to build an AI agent using LangChain and Anthropic's Claude API to perform file operations (read, write, and list files) within a specified repository.
+A Python package demonstrating how to build an Claude Code-like AI coding agent using LangChain.
 
 ## Overview
 
-This project showcases the integration of:
-- **LangChain**: A framework for building applications with language models
-- **Anthropic Claude**: A powerful AI model for reasoning and task execution
+This project integrates:
+- **LangChain**: Framework for building LLM applications
+- **Anthropic Claude**: AI model for reasoning and task execution
 - **File Management Tools**: Automated file operations through an AI agent
 
-## Features
+## Quick Start
 
-- **Intelligent File Agent**: Uses Claude AI to understand and execute file management tasks
-- **Safe Operations**: All file operations are restricted to a specified root directory
-- **JSON Response Format**: Structured output with changed files and operation summaries
-- **Flexible Configuration**: Support for custom models and temperature settings
-
-## Installation
-
-This project uses Python 3.12 and manages dependencies with `uv`.
+### Installation
 
 ```bash
-# Install dependencies
 uv sync
 ```
 
-## Dependencies
-
-- `langchain`: LLM framework
-- `langchain-community`: Community integrations for LangChain
-- `langchain-anthropic`: Anthropic Claude integration
-
-## Usage
-
-### Basic Example
+### Usage
 
 ```python
 from agent import run_modify_task
 
-# Execute a file management task
 result = run_modify_task(
     task="Add a short README.md that explains this repository.",
     repo_path="."
 )
-
 print(result)
-# Output: {"changed_files": [...], "summary": "..."}
 ```
 
-### Running the Main Script
-
+Or run directly:
 ```bash
-python agent.py
+uv run python agent.py "Add a short README.md that explains this repository."
 ```
 
-This will execute the default task of creating a README.md file.
+## Features
+
+- Intelligent file agent powered by Claude AI
+- Safe file operations restricted to a specified directory
+- Structured JSON responses with changed files and summaries
+- Configurable model and temperature settings
 
 ## Project Structure
 
-- `agent.py`: Main module containing the agent builder and task runner
-- `pyproject.toml`: Project configuration and dependencies
-- `uv.lock`: Locked dependency versions
+- `agent.py`: Main agent implementation
+- `pyproject.toml`: Project configuration
+- `uv.lock`: Locked dependencies
 
-## How It Works
+## Dependencies
 
-1. **Agent Creation**: `build_modify_agent()` creates an AI agent with file management tools
-2. **Task Execution**: `run_modify_task()` sends a task to the agent and receives structured JSON responses
-3. **File Operations**: The agent uses LangChain's FileManagementToolkit to safely perform operations
-
-## API Reference
-
-### `build_modify_agent(repo_path, model=None)`
-
-Creates and returns a file management agent.
-
-**Parameters:**
-- `repo_path` (str): Root directory for file operations
-- `model` (ChatAnthropic, optional): Custom Claude model instance
-
-**Returns:** An agent instance ready to process tasks
-
-### `run_modify_task(task, repo_path, model=None)`
-
-Executes a file management task and returns structured results.
-
-**Parameters:**
-- `task` (str): Description of the task to perform
-- `repo_path` (str): Root directory for file operations
-- `model` (ChatAnthropic, optional): Custom Claude model instance
-
-**Returns:** Dictionary with `changed_files` and `summary` keys
+- langchain
+- langchain-community
+- langchain-anthropic
 
 ## License
 

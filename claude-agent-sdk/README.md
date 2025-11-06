@@ -1,6 +1,6 @@
-# Claude Agent SDK Example
+# Claude Agent SDK Demo
 
-An example project implementing a Claude SDK Agent.
+A demonstration project showcasing the Claude Agent SDK, which enables autonomous agents built on Anthropic's Claude models to perform developer tasks.
 
 ## Overview
 

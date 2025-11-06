@@ -12,8 +12,8 @@ from claude_agent_sdk import (
     ResultMessage,
 )
 
-# All built-ins minus the Jupyter/Notebook tool
-ALL_NON_NOTEBOOK_TOOLS = [
+# All tools built-into Claude Code
+BUILT_IN_TOOLS = [
     "Task",
     "Bash",
     "Edit",
@@ -40,7 +40,7 @@ class ModifyAgentConfig:
 
 def _make_options(cfg: ModifyAgentConfig) -> ClaudeAgentOptions:
     return ClaudeAgentOptions(
-        allowed_tools=ALL_NON_NOTEBOOK_TOOLS,
+        allowed_tools=BUILT_IN_TOOLS,
         permission_mode="acceptEdits",  # auto-approve file edits
         cwd=cfg.repo_path,
         model=cfg.model,
